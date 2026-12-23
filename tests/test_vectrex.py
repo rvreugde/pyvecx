@@ -7,7 +7,7 @@ The tests with the real system ROM are skipped if rom.dat is missing.
 import random
 import unittest
 
-from pyvecx.vectrex import DEFAULT_ROM, FRAME_CYCLES, VEC_LOOP_COUNT, Vectrex
+from pyvecx.vectrex import DEFAULT_ROM, FRAME_CYCLES, UNUSED, VEC_LOOP_COUNT, Vectrex
 from pyvecx.via6522 import (VIA6522, INT_SR, INT_T1, INT_T2, ORB, ORA, DDRB, T1CL,
                      T1CH, T1LL, T2CL, T2CH, SR, ACR, PCR, IFR, IER)
 
@@ -275,7 +275,7 @@ class MemoryTest(unittest.TestCase):
     def test_animaction_ram(self):
         self.write(0x2345, 0x42)
         self.write(0x2800, 0x42)
-        self.assertEqual((self.read(0x2345), self.read(0x2800)), (0x42, 0xFF))
+        self.assertEqual((self.read(0x2345), self.read(0x2800)), (0x42, UNUSED))
         big = Vectrex(bytes(0x2000), bytes(0x4000))
         big.cpu.write(0x2345, 0x42)
         self.assertEqual(big.cpu.read(0x2345), 0)
@@ -289,7 +289,7 @@ class MemoryTest(unittest.TestCase):
         self.write(0x0001, 0xAA)
         self.write(0xE000, 0xAA)
         self.assertEqual((self.read(1), self.read(0xE000)), (0x22, 0))
-        self.assertEqual((self.read(3), self.read(0x9000)), (0xFF, 0xFF))
+        self.assertEqual((self.read(3), self.read(0x9000)), (UNUSED, UNUSED))
 
     def test_via_mirrors_and_shared_write(self):
         self.write(0xD7F3, 0x55)
@@ -338,6 +338,20 @@ class BootTest(unittest.TestCase):
         cycles, lines = vec.run_frame()
         self.assertAlmostEqual(cycles, FRAME_CYCLES, delta=300)
         self.assertGreater(len(lines), 20)
+
+    def test_shape_in_unused_memory_is_empty(self):
+        """The bug with the fireball mines of Mine Storm."""
+        vec = Vectrex(DEFAULT_ROM.read_bytes())
+        vec.run(100 * FRAME_CYCLES)
+        cpu = vec.cpu
+        cpu.dp, cpu.b, cpu.x = 0xD0, 0x10, 0x3408
+        cpu.push16(0x1234)
+        cpu.pc = 0xF40E                          # Draw_VLp
+        for step in range(500):
+            if cpu.pc == 0x1234:
+                return
+            vec.run(1)
+        self.fail("still drawing")
 
 
 if __name__ == "__main__":

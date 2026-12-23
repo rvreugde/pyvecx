@@ -30,6 +30,12 @@ SLICE = 36000                    # run_frame() returns at least this often
 MAX_FRAME = 4 * FRAME_CYCLES     # longer than this is not a frame any more
 DEFAULT_ROM = pathlib.Path(__file__).resolve().parent.parent / "rom.dat"
 
+# What addresses without memory read as. Mine Storm has a bug: a fireball mine
+# that is hit while it still grows gets a shape from an address without memory.
+# With $01, the end of a list of lines, that shape is empty. With $FF the game
+# hangs for seconds, while it draws thousands of lines.
+UNUSED = 0x01
+
 # Variables of the system ROM
 VEC_LOOP_COUNT = 0xC825          # 16-bit, +1 per frame (Wait_Recal)
 
@@ -41,8 +47,8 @@ class Vectrex:
                              % len(rom))
         if len(cart) > 0x10000:
             raise ValueError(_("cartridges above 64 KB are not supported"))
-        # A flat map of 64 KB; unused addresses read as $FF
-        self.mem = bytearray(b"\xFF" * 0x10000)
+        # A flat map of 64 KB; unused addresses read as UNUSED
+        self.mem = bytearray([UNUSED]) * 0x10000
         self.mem[0:min(len(cart), 0x8000)] = cart[:0x8000]
         # Above 32 KB, PB6 of the VIA selects the bank
         self.banks = None

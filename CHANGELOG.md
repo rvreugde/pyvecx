@@ -2,6 +2,12 @@
 
 The version number is in `pyvecx/__init__.py`.
 
+## 1.2.1 - 2026-12-23
+
+- Fixed: *Mine Storm* and *Mine Storm II* flickered and made strange sounds for
+  a few seconds after a fireball mine was hit while it was still growing. This
+  is a bug in the games, triggered by the value of unused memory
+
 ## 1.2.0 - 2026-12-23
 
 - Overlays are also found by title: `armorattack.png` belongs with
