@@ -1,0 +1,11 @@
+{
+  "name": "Karl Quappe - pond at night",
+  "shapes": [
+    {"type": "rect", "box": [0, 0, 100, 14], "color": "#ff9ad5"},
+    {"type": "rect", "box": [0, 14, 100, 5], "color": "#9be34b"},
+    {"type": "rect", "box": [0, 19, 100, 28.5], "color": "#2fd3d8"},
+    {"type": "rect", "box": [0, 47.5, 100, 6.3], "color": "#e8d06a"},
+    {"type": "rect", "box": [0, 53.8, 100, 28.4], "color": "#ff6b6b"},
+    {"type": "rect", "box": [0, 82.2, 100, 17.8], "color": "#9be34b"}
+  ]
+}

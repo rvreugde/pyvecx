@@ -1,0 +1,12 @@
+rom.dat
+.venv/
+__pycache__/
+
+# Only games that may be distributed
+roms/*
+!roms/README.md
+!roms/Karl_Quappe.bin
+!roms/release.bin
+
+# Images of the original overlays: not ours to distribute
+overlays/*.png

@@ -1,0 +1,13 @@
+{
+  "name": "Mine Storm - deep space",
+  "shapes": [
+    {"type": "rect", "box": [0, 0, 100, 100], "color": "#7a5cff"},
+    {"type": "ellipse", "box": [-12, 0.1, 124, 99.8], "color": "#4d7dff"},
+    {"type": "ellipse", "box": [4, 12.98, 92, 74.05], "color": "#38b6ff"},
+    {"type": "ellipse", "box": [20, 25.85, 60, 48.29], "color": "#3df0e0"},
+    {"type": "rect", "box": [0, 0, 100, 15], "color": "#ffc23d"},
+    {"type": "rect", "box": [0, 86, 100, 14], "color": "#ff5a4d"},
+    {"type": "rect", "box": [0, 14.7, 100, 0.6], "color": "#ffc23d", "ambient": 0.35},
+    {"type": "rect", "box": [0, 85.7, 100, 0.6], "color": "#ff5a4d", "ambient": 0.35}
+  ]
+}

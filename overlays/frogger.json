@@ -1,0 +1,11 @@
+{
+  "name": "Frogger - river and road",
+  "shapes": [
+    {"type": "rect", "box": [0, 0, 100, 14], "color": "#ffd84a"},
+    {"type": "rect", "box": [0, 14, 100, 5], "color": "#4be36a"},
+    {"type": "rect", "box": [0, 19, 100, 28.3], "color": "#3aa0ff"},
+    {"type": "rect", "box": [0, 47.3, 100, 6.4], "color": "#b46bff"},
+    {"type": "rect", "box": [0, 53.7, 100, 28.5], "color": "#ff8a3a"},
+    {"type": "rect", "box": [0, 82.2, 100, 17.8], "color": "#4be36a"}
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Default - blue to green",
+  "shapes": [
+    {"type": "rect", "box": [0, 0, 100, 16], "color": "#ffd24a"},
+    {"type": "rect", "box": [0, 16, 100, 34], "color": "#4aa8ff"},
+    {"type": "rect", "box": [0, 50, 100, 34], "color": "#3fe0c0"},
+    {"type": "rect", "box": [0, 84, 100, 16], "color": "#ff7a5a"}
+  ]
+}
